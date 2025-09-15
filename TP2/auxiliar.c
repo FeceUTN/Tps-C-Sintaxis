@@ -1,5 +1,3 @@
-#include<stdio.h>
-#include<regex.h>
-
-
+#include <stdio.h>
+#include <regex.h>
 
