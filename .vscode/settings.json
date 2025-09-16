@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "auxiliar.h": "c",
+        "stdio.h": "c",
+        "regex.h": "c"
+    }
+}

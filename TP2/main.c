@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "auxiliar.h"
 
 int main(){
     FILE *f = fopen("breve_historia.txt","r");
