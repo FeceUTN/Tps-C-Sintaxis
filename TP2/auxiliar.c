@@ -1,5 +1,6 @@
 #include "auxiliar.h"
 #include <regex.h>
+#include <stdio.h>
 
 int patronConRegex(const char *linea, const char *patron, int flags) {
     regex_t regex;
@@ -13,3 +14,5 @@ int patronConRegex(const char *linea, const char *patron, int flags) {
 
     return ret == 0;
 }
+
+

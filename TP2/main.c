@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "auxiliar.h"
 
 int main(){
@@ -8,13 +9,20 @@ int main(){
         return -1;
     }
 
-    char linea[1000];
+    char oracion[1000];
     int cantidadOraciones=0;
 
-    while(fgets(linea,1000,f)){
-        linea[strcspn(linea,'\n')]; // reemplazo para no tener el salto de linea
-        cantidadOraciones++;
+    while(fgets(oracion,1000,f)){
 
+        char * oraciones_parrafos = strtok(oracion, ".");
+        
+        while(oraciones_parrafos!=NULL){
+            if(strlen(oraciones_parrafos)>0){
+                cantidadOraciones++;
+            }
+
+            oraciones_parrafos=strtok(NULL,".");
+        }
         // Poner todas las funciones de los incisos aca, para que se lea una sola vez el archivo
     }
 
