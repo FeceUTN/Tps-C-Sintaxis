@@ -14,5 +14,3 @@ int patronConRegex(const char *linea, const char *patron, int flags) {
 
     return ret == 0;
 }
-
-
