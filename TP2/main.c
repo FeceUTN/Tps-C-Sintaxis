@@ -57,6 +57,10 @@ int main()
     fclose(archivo);
 
     printf("La cantidad de oraciones en el texto es: %d\n", cantidadOraciones); // Inciso a
-    
+    printf("La cantidad de oraciones que contienen la palabra 'Peronismo' es: %d\n", cantidadOraciones_peronismo); // Inciso f
+    printf("El total de veces que aparece la palabra 'Peronismo' es: %d\n", total_peronismo); // Inciso g
+    printf("La cantidad de oraciones que contienen la palabra 'Radicalismo' es: %d\n", cantidadOraciones_radicalismi); // Inciso h
+    printf("El total de veces que aparece la palabra 'Radicalismo' es: %d\n", total_radicalismo); // Inciso i
+
     return 0;
 }
