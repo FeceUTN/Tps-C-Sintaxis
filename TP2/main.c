@@ -4,6 +4,7 @@
 
 int main()
 {
+    SetConsoleOutputCP(CP_UTF8);
     FILE *archivo = fopen("breve_historia.txt", "r");
 
     if (!archivo)
@@ -23,8 +24,8 @@ int main()
 
     while (fgets(oracion, sizeof(oracion), archivo))
     {
-        char *oraciones_parrafos = strtok(oracion, ".!?");
-
+        // char *oraciones_parrafos = strtok(oracion, ".!?");
+        char *oraciones_parrafos = procesarOracion(oracion);
         while (oraciones_parrafos != NULL)
         {
             if (strlen(oraciones_parrafos) > 0)

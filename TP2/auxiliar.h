@@ -5,9 +5,14 @@
 #include <regex.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
+#include <windows.h>
 
 int patronConRegex(const char *linea, const char *patron, int flags);
 int contarApariciones(char *cadena, char *subcadena, int flags);
+void reemplazarPuntos(char *linea, char origen, char destino);
+char *procesarOracion(char *texto);
+
 
 void inciso_b(char *oracion);
 void inciso_c(char *oracion);

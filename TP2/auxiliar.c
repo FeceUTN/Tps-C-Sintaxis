@@ -1,5 +1,47 @@
 #include "auxiliar.h"
 
+const char *abrevs[] = {"Dr", "Sr", "Sra", "Ing", "Lic", "Prof", "Gral", "Dra", NULL};
+
+void reemplazarPuntos(char *linea, char origen, char destino) {
+    for (int i = 0; linea[i]; i++) {
+
+        if (linea[i] == origen && i > 0 && isdigit(linea[i - 1]) && isdigit(linea[i + 1])) {
+            continue;
+        }
+
+        for (int j = 0; abrevs[j]; j++) {
+            int len = strlen(abrevs[j]);
+            if (i >= len && strncmp(&linea[i - len], abrevs[j], len) == 0 && linea[i] == origen) {
+                goto siguiente;
+            }
+        }
+
+        if (linea[i] == origen) linea[i] = destino;
+
+    siguiente:;
+    }
+}
+
+char *procesarOracion(char *texto) {
+    static char *cursor = NULL;      
+    static char buffer[4096];       
+
+    if (texto != NULL) {
+        reemplazarPuntos(texto, '.', ',');
+        cursor = texto;              
+    }
+
+    if (cursor == NULL) return NULL;
+
+    char *token = strtok(cursor, ".!?"); 
+    if (token != NULL) {
+        reemplazarPuntos(token, ',', '.');
+        cursor = NULL;                     
+    }
+
+    return token;
+}
+
 int patronConRegex(const char *linea, const char *patron, int flags)
 {
     regex_t regex;
