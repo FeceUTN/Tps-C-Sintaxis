@@ -1,9 +1,7 @@
 #include "auxiliar.h"
-#include <regex.h>
-#include <stdio.h>
-#include <string.h>
 
-int patronConRegex(const char *linea, const char *patron, int flags) {
+int patronConRegex(const char *linea, const char *patron, int flags)
+{
     regex_t regex;
     int ret;
 
@@ -16,15 +14,18 @@ int patronConRegex(const char *linea, const char *patron, int flags) {
     return ret == 0;
 }
 
-int contarApariciones(char *cadena,char *subcadena, int flags) {
+int contarApariciones(char *cadena, char *subcadena, int flags)
+{
     regex_t regex;
     regmatch_t match;
     int count = 0;
     char *p = cadena;
 
-    if (regcomp(&regex, subcadena, flags) != 0) return 0;
+    if (regcomp(&regex, subcadena, flags) != 0)
+        return 0;
 
-    while (regexec(&regex, p, 1, &match, 0) == 0) {
+    while (regexec(&regex, p, 1, &match, 0) == 0)
+    {
         count++;
         p += match.rm_eo;
     }
@@ -35,44 +36,80 @@ int contarApariciones(char *cadena,char *subcadena, int flags) {
 
 //---------------------INCISOS--------------------------
 
-void inciso_b(char* oracion){
-    if(patronConRegex(oracion, "independencia",REG_ICASE|REG_EXTENDED)){
+void inciso_b(char *oracion)
+{
+    if (patronConRegex(oracion, "independencia", REG_ICASE | REG_EXTENDED))
+    {
         printf("independencia: %s. \n", oracion);
     }
 }
 
-void inciso_c(char* oracion){
-    if (patronConRegex(oracion, "^ *El.*$", REG_EXTENDED)) {
+void inciso_c(char *oracion)
+{
+    if (patronConRegex(oracion, "^ *El.*$", REG_EXTENDED))
+    {
         printf("Empieza con El: %s.\n", oracion);
     }
 }
 
-void inciso_d(char* oracion){
-    if(patronConRegex(oracion, "Sarmiento", REG_EXTENDED)){
+void inciso_d(char *oracion)
+{
+    if (patronConRegex(oracion, "Sarmiento", REG_EXTENDED))
+    {
         printf("Sarmiento: %s. \n", oracion);
     }
 }
 
-void inciso_e(char* oracion){
-    if(patronConRegex(oracion, "(Sarmiento.*escuela|escuela.*Sarmiento)", REG_EXTENDED|REG_ICASE)){
+void inciso_e(char *oracion)
+{
+    if (patronConRegex(oracion, "(Sarmiento.*escuela|escuela.*Sarmiento)", REG_EXTENDED | REG_ICASE))
+    {
         printf("Sarmiento + escuela: %s.\n", oracion);
-    } 
+    }
 }
 
-void inciso_f(char*oracion,int *contador_oracion, int *contador_total){
-    
-    if(patronConRegex(oracion,"\\bperonismo\\b", REG_EXTENDED|REG_ICASE)){
+void inciso_f(char *oracion, int *contador_oracion, int *contador_total)
+{
+
+    if (patronConRegex(oracion, "\\bperonismo\\b", REG_EXTENDED | REG_ICASE))
+    {
         (*contador_oracion)++;
     }
-    (*contador_total)+= contarApariciones(oracion,"\\bperonismo\\b",REG_EXTENDED|REG_ICASE); 
+    (*contador_total) += contarApariciones(oracion, "\\bperonismo\\b", REG_EXTENDED | REG_ICASE);
 } // se puede hacer como la version de abajo tambien
 
-void inciso_g(char*oracion,int *contador_oracion, int *contador_total){
-    
-    int aparicionesTotales = contarApariciones(oracion,"\\bradicalismo\\b",REG_EXTENDED|REG_ICASE);
+void inciso_g(char *oracion, int *contador_oracion, int *contador_total)
+{
 
-    if(aparicionesTotales>0){
+    int aparicionesTotales = contarApariciones(oracion, "\\bradicalismo\\b", REG_EXTENDED | REG_ICASE);
+
+    if (aparicionesTotales > 0)
+    {
         (*contador_oracion)++;
-        (*contador_total)+=aparicionesTotales;
+        (*contador_total) += aparicionesTotales;
     }
 } // es mejor esta opcion
+
+void inciso_h(char *oracion)
+{
+    if (patronConRegex(oracion, "(18[0-9][1-9]|1900)", REG_EXTENDED))
+    {
+        printf("Contiene una fecha referida al siglo XIX: %s.\n", oracion);
+    }
+}
+
+void inciso_i(char *oracion)
+{
+    if (patronConRegex(oracion, "Frondizi", REG_EXTENDED | REG_ICASE) && patronConRegex(oracion, "(195[0-9]|1960)", REG_EXTENDED))
+    {
+        printf("Contiene la palabra 'Frondizi' y un año comprendido entre 1950 y 1960: %s.\n", oracion);
+    }
+}
+
+void inciso_j(char *oracion)
+{
+    if (patronConRegex(oracion, "(185[0-2])", REG_EXTENDED))
+    {
+        printf("Contiene hechos ocurridos en 1850, 1851 y 1852: %s.\n", oracion);
+    }
+}
