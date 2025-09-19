@@ -5,11 +5,11 @@ const char *abrevs[] = {"Dr", "Sr", "Sra", "Ing", "Lic", "Prof", "Gral", "Dra", 
 void reemplazarPuntos(char *linea, char origen, char destino) {
     for (int i = 0; linea[i]; i++) {
 
-        if (linea[i] == origen && i > 0 && isdigit(linea[i - 1]) && isdigit(linea[i + 1])) {
+        if (linea[i] == origen && i > 0 && isdigit(linea[i - 1]) && isdigit(linea[i + 1])) { // Busca numeros grandes. Ej: 200.000
             continue;
         }
 
-        for (int j = 0; abrevs[j]; j++) {
+        for (int j = 0; abrevs[j]; j++) { // Busca abreviaciones comunes, medio hardcodeado revisar
             int len = strlen(abrevs[j]);
             if (i >= len && strncmp(&linea[i - len], abrevs[j], len) == 0 && linea[i] == origen) {
                 goto siguiente;
@@ -27,7 +27,7 @@ char *procesarOracion(char *texto) {
     static char buffer[4096];       
 
     if (texto != NULL) {
-        reemplazarPuntos(texto, '.', ',');
+        reemplazarPuntos(texto, '.', ','); // Reemplaza por coma lo que no cuenta como oracion
         cursor = texto;              
     }
 
@@ -35,7 +35,7 @@ char *procesarOracion(char *texto) {
 
     char *token = strtok(cursor, ".!?"); 
     if (token != NULL) {
-        reemplazarPuntos(token, ',', '.');
+        reemplazarPuntos(token, ',', '.'); // Devuelve a su estado normal para la lectura en consola
         cursor = NULL;                     
     }
 
@@ -76,13 +76,52 @@ int contarApariciones(char *cadena, char *subcadena, int flags)
     return count;
 }
 
+//---------------------PRINTS---------------------------
+
+static Nodo *listas[6] = {NULL};
+
+void agregarResultado(int inciso, const char *oracion) {
+    Nodo *nuevo = malloc(sizeof(Nodo));
+    if (!nuevo) return;
+
+    nuevo->texto = strdup(oracion);
+    nuevo->sig = NULL;
+
+    Nodo **lista = &listas[inciso];
+    if (*lista == NULL) {
+        *lista = nuevo;
+    } else {
+        Nodo *aux = *lista;
+        while (aux->sig) aux = aux->sig;
+        aux->sig = nuevo;
+    }
+}
+
+void imprimirResultados() {
+    const char *nombres[6] = {
+        "Inciso B", "Inciso C", "Inciso D", "Inciso H", "Inciso I", "Inciso J"
+    };
+
+    for (int i = 0; i < 6; i++) {
+        printf("\n--- %s ---\n", nombres[i]);
+        Nodo *act = listas[i];
+        if (!act) {
+            printf("(sin resultados)\n");
+            continue;
+        }
+        while (act) {
+            printf("%s\n", act->texto);
+            act = act->sig;
+        }
+    }
+}
 //---------------------INCISOS--------------------------
 
 void inciso_b(char *oracion)
 {
     if (patronConRegex(oracion, "independencia", REG_ICASE | REG_EXTENDED))
     {
-        printf("independencia: %s. \n", oracion);
+        agregarResultado(B, oracion);
     }
 }
 
@@ -90,7 +129,7 @@ void inciso_c(char *oracion)
 {
     if (patronConRegex(oracion, "^ *El.*$", REG_EXTENDED))
     {
-        printf("Empieza con El: %s.\n", oracion);
+        agregarResultado(C, oracion);
     }
 }
 
@@ -98,7 +137,7 @@ void inciso_d(char *oracion)
 {
     if (patronConRegex(oracion, "Sarmiento", REG_EXTENDED))
     {
-        printf("Sarmiento: %s. \n", oracion);
+        agregarResultado(D, oracion);
     }
 }
 
@@ -106,7 +145,7 @@ void inciso_e(char *oracion)
 {
     if (patronConRegex(oracion, "(Sarmiento.*escuela|escuela.*Sarmiento)", REG_EXTENDED | REG_ICASE))
     {
-        printf("Sarmiento + escuela: %s.\n", oracion);
+        agregarResultado(D, oracion);
     }
 }
 
@@ -136,7 +175,7 @@ void inciso_h(char *oracion)
 {
     if (patronConRegex(oracion, "(18[0-9][1-9]|1900)", REG_EXTENDED))
     {
-        printf("Contiene una fecha referida al siglo XIX: %s.\n", oracion);
+        agregarResultado(H, oracion);
     }
 }
 
@@ -144,7 +183,7 @@ void inciso_i(char *oracion)
 {
     if (patronConRegex(oracion, "Frondizi", REG_EXTENDED | REG_ICASE) && patronConRegex(oracion, "(195[0-9]|1960)", REG_EXTENDED))
     {
-        printf("Contiene la palabra 'Frondizi' y un año comprendido entre 1950 y 1960: %s.\n", oracion);
+        agregarResultado(I, oracion);
     }
 }
 
@@ -152,6 +191,6 @@ void inciso_j(char *oracion)
 {
     if (patronConRegex(oracion, "(185[0-2])", REG_EXTENDED))
     {
-        printf("Contiene hechos ocurridos en 1850, 1851 y 1852: %s.\n", oracion);
+        agregarResultado(J, oracion);
     }
 }

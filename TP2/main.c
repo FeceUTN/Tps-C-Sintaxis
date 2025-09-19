@@ -24,8 +24,8 @@ int main()
 
     while (fgets(oracion, sizeof(oracion), archivo))
     {
-        // char *oraciones_parrafos = strtok(oracion, ".!?");
-        char *oraciones_parrafos = procesarOracion(oracion);
+        char *oraciones_parrafos = strtok(oracion, ".!?");
+        // char *oraciones_parrafos = procesarOracion(oracion);
         while (oraciones_parrafos != NULL)
         {
             if (strlen(oraciones_parrafos) > 0)
@@ -62,6 +62,8 @@ int main()
     printf("El total de veces que aparece la palabra 'Peronismo' es: %d\n", total_peronismo); // Inciso g
     printf("La cantidad de oraciones que contienen la palabra 'Radicalismo' es: %d\n", cantidadOraciones_radicalismi); // Inciso h
     printf("El total de veces que aparece la palabra 'Radicalismo' es: %d\n", total_radicalismo); // Inciso i
+
+    imprimirResultados();
 
     return 0;
 }
