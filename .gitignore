@@ -1,4 +1,7 @@
-# Archivos generados por Flex y Bison
-lex.yy.c
-parser.tab.c
-parser.tab.h
+# archivos generados por flex, bison y gcc
+*.o
+*.out
+*.exe
+*.yy.c
+*.tab.c
+*.tab.h
