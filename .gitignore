@@ -1,0 +1,4 @@
+# Archivos generados por Flex y Bison
+lex.yy.c
+parser.tab.c
+parser.tab.h
