@@ -1,0 +1,4 @@
+inicio
+    int a
+    a := 5;
+fin

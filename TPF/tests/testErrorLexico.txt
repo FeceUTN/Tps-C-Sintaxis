@@ -1,0 +1,5 @@
+inicio
+    int x;
+    x := 10;
+    @ variable_invalida := 5;
+fin

@@ -1,0 +1,10 @@
+inicio
+    int numero;
+    string palabra;
+    
+    numero := 10;
+    palabra := "hola";
+    
+    /* Esto debe tirar Error Semantico: No podes sumar Strings */
+    numero := numero + palabra;
+fin

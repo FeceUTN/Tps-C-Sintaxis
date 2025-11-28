@@ -1,0 +1,4 @@
+inicio
+    string textoLargo;
+    textoLargo := "Este string tiene el proposito de ser extremadamente largo para probar si el buffer del lexer funciona correctamente y corta la ejecucion cuando nos pasamos de los doscientos cincuenta y cinco caracteres permitidos por la catedra en el trabajo practico de sintaxis y semantica de los lenguajes dos mil veinticinco version final entrega obligatoria checkeo de memoria buffer overflow attack simulation testeo de limites de la memoria ram y del heap y del stack y de todo lo que se pueda romper en este codigo hecho en C.";
+fin

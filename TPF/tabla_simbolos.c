@@ -42,3 +42,17 @@ TipoDato obtener_tipo(const char *nombre) {
     }
     return s->tipo;
 }
+
+void actualizar_valor(const char *nombre, int val_i, char *val_s) {
+    Simbolo *s = buscar_simbolo(nombre);
+    if (s == NULL) {
+        fprintf(stderr, "Error Semántico: Uso de variable no declarada '%s'.\n", nombre);
+        exit(1);
+    }
+    if (s->tipo == T_INT) {
+        s->valor_int = val_i;
+    } else if (s->tipo == T_STRING) {
+        if (s->valor_str != NULL) free(s->valor_str);
+        s->valor_str = strdup(val_s);
+    }
+}

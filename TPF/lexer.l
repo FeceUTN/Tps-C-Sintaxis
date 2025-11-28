@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "tabla_simbolos.h"
 #include "parser.tab.h"
 
     /* Funcion aux para guardar string en heap */
@@ -25,11 +24,16 @@ void guardar_string() {
 
     /* Strings */
 \"[^"\n]*\" {
-    if(yyleng > 255){
+    if(yyleng > 256){
         printf("Error léxico: String demasiado largo en línea %d\n", yylineno);
         exit(1);
     }
-    guardar_string();
+
+    /* Saco las comillas */
+    yylval.str_val = malloc(yyleng - 1);
+    strncpy(yylval.str_val, yytext + 1, yyleng - 2);
+    yylval.str_val[yyleng - 2] = '\0';
+
     return CONSTANTE_STR;
 }
 

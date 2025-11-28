@@ -1,0 +1,14 @@
+inicio
+    int a;
+    int b;
+    const int c := 10;
+    string mensaje;
+    
+    mensaje := "Calculando suma";
+    escribir(mensaje);
+    
+    a := 5;
+    b := a + c - 2;
+    
+    escribir(b);
+fin
