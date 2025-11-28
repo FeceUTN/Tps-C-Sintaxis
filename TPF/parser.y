@@ -9,13 +9,6 @@ void yyerror(const char *s);
 extern int yylineno;
 extern char *yytext;
 
-/* Estructura para paso de valores en operaciones */
-typedef struct {
-    TipoDato tipo;
-    int val_int;
-    char *val_str;
-} Registro;
-
 %}
 
 %union {

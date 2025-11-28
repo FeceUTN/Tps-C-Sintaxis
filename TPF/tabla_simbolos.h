@@ -19,6 +19,12 @@ typedef struct Simbolo {
     struct Simbolo *siguiente;
 } Simbolo;
 
+typedef struct {
+    TipoDato tipo;
+    int val_int;
+    char *val_str;
+} Registro;
+
 Simbolo* buscar_simbolo(const char *nombre);
 void insertar_simbolo(const char *nombre, TipoDato tipo);
 TipoDato obtener_tipo(const char *nombre);

@@ -2,8 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "parser.tab.h"
 #include "tabla_simbolos.h"
+#include "parser.tab.h"
+
 
     /* Funcion aux para guardar string en heap */
 void guardar_string() {

@@ -12,7 +12,7 @@ void correr_test(const char *nombre_test, const char *input_simulado, int debe_f
     printf("Ejecutando: %-30s ... ", nombre_test);
     fflush(stdout);
 
-    sprintf(comando, "printf \"%s\" | ./micro_tp > /dev/null 2>&1", input_simulado);
+    sprintf(comando, "printf \"%s\" | ./TPF > /dev/null 2>&1", input_simulado);
     
     int resultado = system(comando);
 
@@ -34,11 +34,11 @@ void correr_test(const char *nombre_test, const char *input_simulado, int debe_f
 int main() {
     printf("=== SUITE DE TESTS ===\n\n");
 
-    correr_test("testOk.txt", "2\ntestOk.txt\n", 0);
-    correr_test("testErrorLexico.txt", "2\ntestErrorLexico.txt\n", 1);
-    correr_test("testErrorSintactico.txt", "2\ntestErrorSintactico.txt\n", 1);
-    correr_test("testErrorSemantico.txt", "2\ntestErrorSemantico.txt\n", 1);
-    correr_test("testErrorStringLargo.txt", "2\ntestErrorStringLargo.txt\n", 1);
+    correr_test("testOk.txt", "2\ntests/testOk.txt\n", 0);
+    correr_test("testErrorLexico.txt", "2\ntests/testErrorLexico.txt\n", 1);
+    correr_test("testErrorSintactico.txt", "2\ntests/testErrorSintactico.txt\n", 1);
+    correr_test("testErrorSemantico.txt", "2\ntests/testErrorSemantico.txt\n", 1);
+    correr_test("testErrorStringLargo.txt", "2\ntests/testErrorStringLargo.txt\n", 1);
 
     char *codigo_ok = "1\ninicio int a; a:=10; escribir(a); fin\n";
     correr_test("Consola OK", codigo_ok, 0);

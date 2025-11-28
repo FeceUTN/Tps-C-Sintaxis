@@ -16,8 +16,8 @@ parser.tab.c parser.tab.h: parser.y
 clean:
 	rm -f $(TARGET) lex.yy.c parser.tab.c parser.tab.h
 
-test_runner: test.c
-	$(CC) $(CFLAGS) test.c -o test_runner
+test_runner: tests/test.c
+	$(CC) $(CFLAGS) tests/test.c -o test_runner
 
 test: all test_runner
 	./test_runner
