@@ -33,7 +33,7 @@ typedef struct {
 %token <str_val> ID CONSTANTE_STR
 %token <int_val> CONSTANTE_NUM
 
-%type <reg> tipo expresion primaria 
+%type <reg> expresion primaria 
 %type <int_val> tipo_declaracion 
 
 %start objetivo

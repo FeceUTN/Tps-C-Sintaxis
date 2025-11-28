@@ -53,6 +53,24 @@ void actualizar_valor(const char *nombre, int val_i, char *val_s) {
         s->valor_int = val_i;
     } else if (s->tipo == T_STRING) {
         if (s->valor_str != NULL) free(s->valor_str);
-        s->valor_str = strdup(val_s);
+        if(val_s != NULL) {
+            s->valor_str = strdup(val_s);
+        } else {
+            s->valor_str = NULL;
+        }
     }
+}
+
+void liberar_tabla() {
+    Simbolo *actual = tabla;
+    while (actual != NULL) {
+        Simbolo *temp = actual;
+        actual = actual->siguiente;
+        
+        free(temp->nombre);
+        if (temp->valor_str != NULL) free(temp->valor_str);
+        
+        free(temp);
+    }
+    tabla = NULL;
 }

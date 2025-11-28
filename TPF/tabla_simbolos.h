@@ -23,5 +23,6 @@ Simbolo* buscar_simbolo(const char *nombre);
 void insertar_simbolo(const char *nombre, TipoDato tipo);
 TipoDato obtener_tipo(const char *nombre);
 void actualizar_valor(const char *nombre, int val_i, char *val_s);
+void liberar_tabla();
 
 #endif // TABLA_SIMBOLOS_H
