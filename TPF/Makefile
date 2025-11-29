@@ -13,9 +13,6 @@ lex.yy.c: lexer.l parser.tab.h
 parser.tab.c parser.tab.h: parser.y
 	bison -d parser.y
 
-clean:
-	rm -f $(TARGET) lex.yy.c parser.tab.c parser.tab.h
-
 test_runner: tests/test.c
 	$(CC) $(CFLAGS) tests/test.c -o test_runner
 
